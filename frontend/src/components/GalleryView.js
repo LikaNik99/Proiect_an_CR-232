@@ -3,6 +3,11 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
 import { getApiUrl } from '../utils/api';
+import {
+  cacheUploads,
+  getCachedUploads,
+  setBackendStatus
+} from '../utils/cache';
 
 // Obține URL-ul backend-ului fără /api pentru fișiere statice
 const getBaseUrl = () => {
@@ -47,6 +52,7 @@ function GalleryView({ event, initialFilter = 'all' }) {
   const [selectedGuests, setSelectedGuests] = useState([]); // Array de ID-uri guest
   const [selectedFiles, setSelectedFiles] = useState([]); // Array de ID-uri upload pentru descărcare
   const [selectionMode, setSelectionMode] = useState(false); // Mod selecție activ/inactiv
+  const [usingCache, setUsingCache] = useState(false);
 
   // Ascunde header-ul când modal-ul este deschis
   useEffect(() => {
@@ -103,9 +109,32 @@ function GalleryView({ event, initialFilter = 'all' }) {
         `${API_URL}/admin/events/${event._id}/uploads`,
         getAuthHeaders()
       );
-      setUploads(res.data.uploads);
+      const uploadsData = res.data.uploads;
+      
+      // Salvează în cache
+      cacheUploads(event._id, uploadsData);
+      setUploads(uploadsData);
+      setUsingCache(false);
+      setBackendStatus(true);
     } catch (err) {
       console.error('Eroare la încărcarea fișierelor:', err);
+      
+      // Verifică dacă este eroare de rețea (backend indisponibil)
+      const isNetworkError = !err.response && 
+        (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED' || err.code === 'ETIMEDOUT');
+      
+      if (isNetworkError) {
+        // Backend indisponibil - folosește cache
+        setBackendStatus(false);
+        const cachedUploads = getCachedUploads(event._id);
+        if (cachedUploads && cachedUploads.length > 0) {
+          console.log('[GalleryView] Folosind upload-uri din cache');
+          setUploads(cachedUploads);
+          setUsingCache(true);
+        } else {
+          console.warn('[GalleryView] Nu există upload-uri în cache');
+        }
+      }
     } finally {
       setLoading(false);
     }
@@ -300,6 +329,26 @@ function GalleryView({ event, initialFilter = 'all' }) {
 
   return (
     <div className="gallery-view">
+      {/* Notificare cache */}
+      {usingCache && (
+        <div style={{
+          backgroundColor: '#fef3c7',
+          border: '2px solid #f59e0b',
+          borderRadius: '8px',
+          padding: '12px 16px',
+          margin: '0 20px 16px 20px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          fontSize: '0.9em'
+        }}>
+          <span>⚠️</span>
+          <span>
+            <strong>Backend indisponibil:</strong> Se afișează ultimele actualizări salvate local.
+          </span>
+        </div>
+      )}
+      
       {/* Header - Segmented Control Design */}
       <div className="gallery-header-modern">
         <h2 className="gallery-title">Galerie - {event.name}</h2>

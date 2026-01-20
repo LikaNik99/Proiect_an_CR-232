@@ -4,6 +4,10 @@ const os = require('os');
 // Cache pentru regulile de excludere (calculate o singură dată)
 let cachedRules = null;
 
+// Cache pentru IP-ul detectat (se calculează o singură dată)
+let cachedIP = null;
+let ipLogged = false; // Flag pentru a afișa mesajul doar o dată
+
 function getExclusionRules() {
   // Returnează regulile doar o dată, apoi le cache-uiește
   if (cachedRules) {
@@ -42,6 +46,11 @@ function getExclusionRules() {
 }
 
 function getNetworkIP() {
+  // Dacă IP-ul este deja cache-uit, returnează-l direct (fără log-uri)
+  if (cachedIP !== null) {
+    return cachedIP;
+  }
+  
   const networkInterfaces = os.networkInterfaces();
   
   // Obține regulile (cache-uite, calculate o singură dată)
@@ -87,24 +96,34 @@ function getNetworkIP() {
   // Prioritizează IP-urile WiFi
   if (wifiIPs.length > 0) {
     const selected = wifiIPs[0];
-    if (process.env.SUPPRESS_IP_LOG !== 'true') {
+    cachedIP = selected.address;
+    // Afișează mesajul doar prima dată (dacă nu este suprimat)
+    if (!ipLogged && process.env.SUPPRESS_IP_LOG !== 'true') {
       console.log(`[getNetworkIP] IP WiFi detectat: ${selected.address} (interfață: ${selected.interfaceName})`);
+      ipLogged = true;
     }
-    return selected.address;
+    return cachedIP;
   }
   
   // Dacă nu găsește WiFi, folosește primul IP valid
   if (validIPs.length > 0) {
     const selected = validIPs[0];
-    if (process.env.SUPPRESS_IP_LOG !== 'true') {
+    cachedIP = selected.address;
+    // Afișează mesajul doar prima dată (dacă nu este suprimat)
+    if (!ipLogged && process.env.SUPPRESS_IP_LOG !== 'true') {
       console.log(`[getNetworkIP] IP rețea detectat: ${selected.address} (interfață: ${selected.interfaceName})`);
+      ipLogged = true;
     }
-    return selected.address;
+    return cachedIP;
   }
   
   // Dacă nu găsește IP valid, returnează localhost
-  console.warn('[getNetworkIP] NU s-a găsit IP WiFi valid, folosind localhost');
-  return 'localhost';
+  cachedIP = 'localhost';
+  if (!ipLogged) {
+    console.warn('[getNetworkIP] NU s-a găsit IP WiFi valid, folosind localhost');
+    ipLogged = true;
+  }
+  return cachedIP;
 }
 
 module.exports = { getNetworkIP };

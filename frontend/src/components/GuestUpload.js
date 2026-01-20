@@ -79,12 +79,12 @@ function GuestUpload() {
         errorMessage = 'Timeout: Serverul nu răspunde. Verifică conexiunea la internet.';
       } else if (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
         const API_URL = getAPIUrl();
-        errorMessage = `Nu s-a putut conecta la server.\n\nURL încercat: ${API_URL}\n\nVerifică:\n- Dacă backend-ul rulează\n- Dacă URL-ul este corect\n- Dacă ai conexiune la internet\n- Dacă frontend-ul și backend-ul rulează pe aceeași rețea`;
+        errorMessage = `Nu s-a putut conecta la server.\n\nURL încercat: ${API_URL}\n\nVerifică:\n- Dacă backend-ul rulează pe calculatorul tău\n- Dacă accesezi aplicația folosind IP-ul calculatorului (ex: http://192.168.x.x:3000)\n- Dacă telefonul și calculatorul sunt în aceeași rețea WiFi\n- Dacă firewall-ul sau antivirusul nu blochează conexiunea`;
       } else if (err.response) {
         errorMessage = err.response?.data?.error || `Eroare server: ${err.response.status}`;
       } else if (err.request) {
         const API_URL = getAPIUrl();
-        errorMessage = `Nu s-a putut conecta la server.\n\nURL: ${API_URL}\n\nVerifică conexiunea la internet.`;
+        errorMessage = `Nu s-a putut conecta la server.\n\nURL: ${API_URL}\n\nVerifică:\n- Conexiunea la internet\n- Dacă folosești IP-ul calculatorului (ex: http://192.168.x.x:3000)\n- Dacă telefonul este în aceeași rețea cu calculatorul`;
       } else {
         errorMessage = 'Eroare neașteptată: ' + err.message;
       }
@@ -276,7 +276,7 @@ function GuestUpload() {
         errorMessage = 'Timeout: Upload-ul a durat prea mult. Te rog încearcă cu mai puține fișiere sau verifică conexiunea la internet.';
       } else if (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
         const API_URL = getAPIUrl();
-        errorMessage = `Nu s-a putut conecta la server.\n\nURL: ${API_URL}\n\nVerifică conexiunea la internet.`;
+        errorMessage = `Nu s-a putut conecta la server.\n\nURL: ${API_URL}\n\nVerifică:\n- Dacă backend-ul rulează\n- Dacă folosești IP-ul calculatorului (ex: http://192.168.x.x:3000)\n- Dacă telefonul și calculatorul sunt în aceeași rețea WiFi`;
       } else if (err.response) {
         errorMessage = err.response?.data?.error || `Eroare server: ${err.response.status}`;
         const invalidFiles = err.response?.data?.invalidFiles;

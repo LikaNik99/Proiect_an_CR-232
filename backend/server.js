@@ -5,6 +5,9 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const { getNetworkIP } = require('./utils/getNetworkIP');
+
+const LOCAL_NETWORK_IP = getNetworkIP();
 
 // Încearcă să folosească mime-types dacă este disponibil, altfel folosește un fallback
 let mime;
@@ -27,10 +30,7 @@ try {
 
 const app = express();
 
-// Middleware CORS - permite conexiuni din rețea locală
-// Nu mai avem nevoie de lista statică - permitem automat toate IP-urile din rețea locală
-
-// CORS complet permisiv pentru acces universal din orice dispozitiv (development)
+// Middleware CORS - permite conexiuni din rețea locală (development)
 app.use(cors({
   origin: true, // Permite toate origin-urile (pentru acces universal)
   credentials: true,
@@ -136,10 +136,14 @@ app.get('/', (req, res) => {
 
 // Health check simplu pe /api
 app.get('/api', (req, res) => {
-  res.json({ 
-    status: 'OK', 
+  res.json({
+    status: 'OK',
     message: 'Server is running',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    network: {
+      localIp: LOCAL_NETWORK_IP,
+      frontendExample: `http://${LOCAL_NETWORK_IP}:3000`
+    }
   });
 });
 
@@ -159,10 +163,9 @@ app.use((req, res) => {
 
 // Pornește serverul - acceptă conexiuni din rețea
 const PORT = process.env.PORT || 5000;
-const { getNetworkIP } = require('./utils/getNetworkIP');
 
 // Detectează IP-ul real din rețea pentru afișare (nu pentru binding)
-const networkIP = getNetworkIP();
+const networkIP = LOCAL_NETWORK_IP || 'localhost';
 // Folosește 0.0.0.0 pentru binding - permite conexiuni pe localhost ȘI din rețea
 const HOST = process.env.HOST || '0.0.0.0';
 

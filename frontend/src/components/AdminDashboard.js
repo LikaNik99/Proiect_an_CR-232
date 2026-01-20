@@ -7,6 +7,16 @@ import GalleryView from './GalleryView';
 import ParticlesBackground from './ParticlesBackground';
 
 import { getApiUrl } from '../utils/api';
+import {
+  cacheEvents,
+  getCachedEvents,
+  cacheEventStats,
+  getCachedEventStats,
+  getBackendStatus,
+  setBackendStatus,
+  formatLastUpdate,
+  getLastUpdate
+} from '../utils/cache';
 
 function AdminDashboard({ onLogout }) {
   const [activeTab, setActiveTab] = useState('events');
@@ -19,6 +29,8 @@ function AdminDashboard({ onLogout }) {
   const [currentIP, setCurrentIP] = useState(null);
   const [lastKnownIP, setLastKnownIP] = useState(null);
   const [ipChanged, setIpChanged] = useState(false);
+  const [isBackendOnline, setIsBackendOnline] = useState(true);
+  const [usingCache, setUsingCache] = useState(false);
 
   const getAuthHeaders = useCallback(() => {
     const token = localStorage.getItem('adminToken');
@@ -34,24 +46,46 @@ function AdminDashboard({ onLogout }) {
       setLoading(true);
       const API_URL = getApiUrl();
       const res = await axios.get(`${API_URL}/admin/events`, getAuthHeaders());
-      setEvents(res.data.events);
+      const eventsData = res.data.events;
+      
+      // Salvează în cache
+      cacheEvents(eventsData);
+      setEvents(eventsData);
+      setIsBackendOnline(true);
+      setUsingCache(false);
+      setBackendStatus(true);
 
-      if (res.data.events.length > 0 && !selectedEvent) {
-        setSelectedEvent(res.data.events[0]);
+      if (eventsData.length > 0 && !selectedEvent) {
+        setSelectedEvent(eventsData[0]);
       }
     } catch (err) {
       console.error('Eroare la încărcarea evenimentelor:', err);
-      // Doar dacă primim 401 (Unauthorized) și token-ul este invalid
-      // Nu delogăm automat pentru erori de rețea sau server indisponibil
-      if (err.response?.status === 401) {
-        // Verifică dacă token-ul există încă în localStorage
+      
+      // Verifică dacă este eroare de rețea (backend indisponibil)
+      const isNetworkError = !err.response && 
+        (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED' || err.code === 'ETIMEDOUT');
+      
+      if (isNetworkError) {
+        // Backend indisponibil - folosește cache
+        setIsBackendOnline(false);
+        setBackendStatus(false);
+        const cachedEvents = getCachedEvents();
+        if (cachedEvents && cachedEvents.length > 0) {
+          console.log('[AdminDashboard] Folosind evenimente din cache');
+          setEvents(cachedEvents);
+          setUsingCache(true);
+          if (cachedEvents.length > 0 && !selectedEvent) {
+            setSelectedEvent(cachedEvents[0]);
+          }
+        } else {
+          console.warn('[AdminDashboard] Nu există date în cache');
+        }
+      } else if (err.response?.status === 401) {
+        // Doar dacă primim 401 (Unauthorized) și token-ul este invalid
         const token = localStorage.getItem('adminToken');
         if (!token) {
-          // Token-ul a fost șters - delogăm
           onLogout();
         } else {
-          // Token există dar serverul respinge - poate fi o problemă temporară
-          // Nu delogăm automat pentru sesiune persistentă
           console.warn('Token respins de server, dar păstrăm sesiunea pentru reîncercare');
         }
       }
@@ -67,9 +101,26 @@ function AdminDashboard({ onLogout }) {
         `${API_URL}/admin/events/${eventId}`,
         getAuthHeaders()
       );
-      setStatistics(res.data.statistics);
+      const statsData = res.data.statistics;
+      
+      // Salvează în cache
+      cacheEventStats(eventId, statsData);
+      setStatistics(statsData);
     } catch (err) {
       console.error('Eroare la încărcarea statisticilor:', err);
+      
+      // Verifică dacă este eroare de rețea (backend indisponibil)
+      const isNetworkError = !err.response && 
+        (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED' || err.code === 'ETIMEDOUT');
+      
+      if (isNetworkError) {
+        // Backend indisponibil - folosește cache
+        const cachedStats = getCachedEventStats(eventId);
+        if (cachedStats) {
+          console.log('[AdminDashboard] Folosind statistici din cache');
+          setStatistics(cachedStats);
+        }
+      }
     }
   }, []);
 
@@ -284,11 +335,6 @@ function AdminDashboard({ onLogout }) {
               <div className="admin-header__title">
                 <h1>Panou Admin</h1>
                 <p>Gestionează evenimentele și încărcările</p>
-                {currentIP && currentIP !== 'localhost' && (
-                  <p style={{ fontSize: '12px', opacity: 0.8, marginTop: '4px' }}>
-                    🌐 IP rețea: <strong>{currentIP}</strong>
-                  </p>
-                )}
               </div>
             <button 
               className="admin-header__menu-toggle"
@@ -346,6 +392,53 @@ function AdminDashboard({ onLogout }) {
           </div>
         </div>
       </header>
+
+      {/* Notificare backend offline / folosire cache */}
+      {!isBackendOnline && usingCache && (
+        <div style={{
+          backgroundColor: '#fef3c7',
+          border: '2px solid #f59e0b',
+          borderRadius: '8px',
+          padding: '16px',
+          margin: '20px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)'
+        }}>
+          <span style={{ fontSize: '24px' }}>⚠️</span>
+          <div style={{ flex: 1 }}>
+            <strong style={{ display: 'block', marginBottom: '4px' }}>
+              Backend indisponibil
+            </strong>
+            <p style={{ margin: 0, fontSize: '0.9em', color: '#78350f' }}>
+              Se afișează ultimele actualizări salvate local.
+              {getLastUpdate() && (
+                <span style={{ display: 'block', marginTop: '4px', fontSize: '0.85em' }}>
+                  Ultima actualizare: {formatLastUpdate(getLastUpdate())}
+                </span>
+              )}
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              setIsBackendOnline(false);
+              loadEvents();
+            }}
+            style={{
+              padding: '8px 16px',
+              backgroundColor: '#f59e0b',
+              color: 'white',
+              border: 'none',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontWeight: '600'
+            }}
+          >
+            Reîncearcă
+          </button>
+        </div>
+      )}
 
       {/* Notificare schimbare IP */}
       {ipChanged && currentIP && lastKnownIP && (

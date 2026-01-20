@@ -81,21 +81,22 @@ echo.
 echo Pornesc Frontend-ul...
 cd frontend
 
-REM Creeaza .env daca nu exista (pentru configurare acces din retea)
-if not exist ".env" (
-    echo HOST=0.0.0.0 > .env
-    echo PORT=3000 >> .env
-    echo BROWSER=none >> .env
-    echo WDS_SOCKET_HOST=0.0.0.0 >> .env
-    echo WDS_SOCKET_PORT=3000 >> .env
-    echo [INFO] Fisier .env creat pentru acces din retea
-)
+REM Creeaza/Actualizeaza .env pentru configurare acces din retea
+REM React Scripts 5.x necesita DANGEROUSLY_DISABLE_HOST_CHECK pentru acces din retea
+(
+    echo DANGEROUSLY_DISABLE_HOST_CHECK=true
+    echo PORT=3000
+    echo BROWSER=none
+    echo WDS_SOCKET_HOST=0.0.0.0
+    echo WDS_SOCKET_PORT=3000
+) > .env
+echo [INFO] Fisier .env creat/actualizat pentru acces din retea
 
-REM Foloseste 0.0.0.0 pentru a permite acces pe localhost SI din retea
-REM React Scripts va citi din .env, dar setam si aici pentru siguranta
-set HOST=0.0.0.0
+REM React Scripts va citi din .env
+REM DANGEROUSLY_DISABLE_HOST_CHECK permite accesul din retea
 set PORT=3000
 set BROWSER=none
+set DANGEROUSLY_DISABLE_HOST_CHECK=true
 set WDS_SOCKET_HOST=0.0.0.0
 set WDS_SOCKET_PORT=3000
 
