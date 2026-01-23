@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="Интернет магазин с витриной и админкой"
+      content="Web site created using create-react-app"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    <title>Интернет-магазин</title>
+    
+    <!-- Custom Elfsight Chatbot Styles -->
+    <style>
+      /* Elfsight AI Chatbot Custom Styles */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce {
+        z-index: 9999 !important;
+        position: fixed !important;
+        bottom: 80px !important;
+        right: 30px !important;
+      }
+
+      /* Кнопка чат-бота */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce iframe {
+        border-radius: 50% !important;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3) !important;
+        transition: all 0.3s ease !important;
+        width: 65px !important;
+        height: 65px !important;
+      }
+
+      /* Hover эффект для кнопки */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce:hover iframe {
+        transform: scale(1.05) !important;
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4) !important;
+      }
+
+      /* Пульсирующий эффект для привлечения внимания */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce::before {
+        content: '' !important;
+        position: absolute !important;
+        top: -5px !important;
+        left: -5px !important;
+        right: -5px !important;
+        bottom: -5px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        opacity: 0.3 !important;
+        animation: pulse 2s infinite !important;
+        z-index: -1 !important;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.1;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+      }
+
+      /* Стилизация контейнера чата */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="widget"] {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(20px) !important;
+        border-radius: 20px !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        overflow: hidden !important;
+        animation: slideInUp 0.4s ease-out !important;
+      }
+
+      /* Заголовок чата */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="header"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: white !important;
+        padding: 20px !important;
+        font-weight: 600 !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+      }
+
+      /* Сообщения пользователя */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="message-user"] {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+        color: white !important;
+        border-radius: 18px 18px 4px 18px !important;
+        padding: 12px 16px !important;
+        margin: 8px 0 !important;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3) !important;
+        max-width: 80% !important;
+        margin-left: auto !important;
+      }
+
+      /* Сообщения бота */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="message-bot"] {
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: #2c3e50 !important;
+        border-radius: 18px 18px 18px 4px !important;
+        padding: 12px 16px !important;
+        margin: 8px 0 !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+        border-left: 4px solid #667eea !important;
+        max-width: 80% !important;
+      }
+
+      /* Поле ввода */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce input[type="text"],
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce textarea {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid rgba(102, 126, 234, 0.2) !important;
+        border-radius: 25px !important;
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+        color: #2c3e50 !important;
+        transition: all 0.3s ease !important;
+        margin: 10px !important;
+      }
+
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce input[type="text"]:focus,
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce textarea:focus {
+        outline: none !important;
+        border-color: rgba(102, 126, 234, 0.5) !important;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+      }
+
+      /* Кнопки */
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        border: none !important;
+        border-radius: 12px !important;
+        color: white !important;
+        padding: 10px 20px !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+      }
+
+      .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4) !important;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Адаптивность для мобильных */
+      @media (max-width: 768px) {
+        .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce {
+          bottom: 70px !important;
+          right: 20px !important;
+        }
+        
+        .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="widget"] {
+          width: calc(100vw - 30px) !important;
+          height: calc(100vh - 100px) !important;
+          border-radius: 15px !important;
+        }
+      }
+
+      /* Темная тема */
+      @media (prefers-color-scheme: dark) {
+        .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="widget"] {
+          background: rgba(44, 62, 80, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce [class*="message-bot"] {
+          background: rgba(255, 255, 255, 0.1) !important;
+          color: #ecf0f1 !important;
+        }
+        
+        .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce input[type="text"],
+        .elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce textarea {
+          background: rgba(255, 255, 255, 0.1) !important;
+          color: #ecf0f1 !important;
+          border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    
+    <!-- Elfsight AI Chatbot -->
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    <div class="elfsight-app-56bae931-b682-45c5-b178-ba939dc313ce" data-elfsight-app-lazy></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  </body>
+</html>

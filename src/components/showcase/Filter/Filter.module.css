@@ -1,0 +1,29 @@
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: linear-gradient(145deg, #f8faff, #e8ebf0);
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  align-self: start;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 0 8px rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  padding-bottom: 12px;
+  font-weight: 600;
+  color: #1e2a47;
+  border-bottom: 2px solid rgba(0, 191, 255, 0.2);
+  width: 100%;
+}

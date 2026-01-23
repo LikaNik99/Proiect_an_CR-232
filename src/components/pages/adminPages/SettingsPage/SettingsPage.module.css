@@ -1,0 +1,150 @@
+@keyframes cyberpunkPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 18px rgba(92, 242, 255, 0.22),
+      0 0 36px rgba(168, 85, 247, 0.18),
+      inset 0 0 18px rgba(92, 242, 255, 0.08);
+  }
+  50% { 
+    box-shadow: 
+      0 0 26px rgba(92, 242, 255, 0.34),
+      0 0 52px rgba(168, 85, 247, 0.26),
+      inset 0 0 26px rgba(92, 242, 255, 0.12);
+  }
+}
+
+@keyframes digitalGrid {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 40px 40px, -40px -40px; }
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  position: relative;
+  box-sizing: border-box;
+  padding: 25px;
+  
+  background: 
+    linear-gradient(135deg, #070a1c, #101a44, #0b1030, #070a1c),
+    radial-gradient(circle at 30% 70%, rgba(168, 85, 247, 0.14), transparent 52%),
+    radial-gradient(circle at 70% 30%, rgba(92, 242, 255, 0.12), transparent 55%);
+  
+  /* Цифровая сетка */
+  background-image:
+    linear-gradient(rgba(92, 242, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+    radial-gradient(circle, rgba(92, 242, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 15px 15px;
+  
+  border-radius: 20px;
+  border: 2px solid rgba(92, 242, 255, 0.2);
+  overflow: hidden;
+  
+  animation: cyberpunkPulse 12s ease-in-out infinite;
+}
+
+.settings::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 3px,
+      rgba(168, 85, 247, 0.035) 3px,
+      rgba(168, 85, 247, 0.035) 6px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.settings > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Карточки настроек */
+.settings div {
+  background: 
+    linear-gradient(135deg, rgba(8, 10, 28, 0.85), rgba(16, 26, 68, 0.62)),
+    radial-gradient(circle at center, rgba(92, 242, 255, 0.08), transparent 70%);
+  
+  border: 2px solid rgba(168, 85, 247, 0.22);
+  border-radius: 18px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  
+  color: rgba(234, 240, 255, 0.92);
+  text-align: center;
+  font-family: 'Orbitron', 'Courier New', monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  
+  box-shadow: 
+    0 0 14px rgba(92, 242, 255, 0.18),
+    0 0 26px rgba(168, 85, 247, 0.16),
+    inset 0 0 18px rgba(92, 242, 255, 0.06);
+  
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.settings div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(92, 242, 255, 0.18), transparent);
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+.settings div > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Эффект при наведении */
+.settings div:hover {
+  transform: translateY(-5px) scale(1.05);
+  border-color: rgba(92, 242, 255, 0.35);
+  box-shadow: 
+    0 0 22px rgba(92, 242, 255, 0.3),
+    0 0 44px rgba(168, 85, 247, 0.22),
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    inset 0 0 26px rgba(92, 242, 255, 0.1);
+}
+
+.settings div:hover::before {
+  left: 100%;
+}
+
+/* Адаптивность */
+@media screen and (min-width: 768px) {
+  .settings {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings,
+  .settings::before,
+  .settings div {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .settings div::before {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,78 @@
+.menu {
+  position: relative;
+}
+
+/* Кнопка меню */
+.button {
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #00bfff, #3390ff);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #ffffff;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 191, 255, 0.25), inset 0 0 6px rgba(255, 255, 255, 0.2);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 191, 255, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.25);
+}
+
+/* Выпадающее меню */
+.nav {
+  position: absolute;
+  top: 48px;
+  background: linear-gradient(145deg, #f7faff, #e6f3ff);
+  width: 100%;
+  z-index: 4;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 191, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 191, 255, 0.15);
+  animation: fade 200ms ease-in-out;
+}
+
+/* Список */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  padding: 18px 8px;
+  margin: 0;
+}
+
+/* Ссылки */
+.link {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1e2a47;
+  padding: 8px 14px;
+  display: flex;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  background: linear-gradient(135deg, #00bfff, #3390ff);
+  color: white;
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media screen and (min-width: 768px) {
+  .button { width: auto; }
+  .nav { width: 280px; }
+}

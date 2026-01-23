@@ -1,0 +1,15 @@
+export const PATHS = {
+  home: '/',
+  showcase: '/shop',
+  products: 'products',
+  admin: '/admin/',
+  settings: 'settings',
+  orders: 'orders',
+  users: 'users',
+  wishlist: '/shop/wishlist',
+  cart: '/shop/cart',
+  success: 'success',
+  login: '/login',
+  register: '/register',
+  profile: '/profile',
+};

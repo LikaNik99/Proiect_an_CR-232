@@ -1,0 +1,36 @@
+/* Clean modern admin layout */
+
+.admin {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 64px auto;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(92, 242, 255, 0.10), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.10), transparent 55%),
+    linear-gradient(135deg, #070a1c, #0b1030, #070a1c);
+  color: rgba(234, 240, 255, 0.92);
+}
+
+.admin > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .admin {
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px auto;
+    padding: 12px;
+  }
+}

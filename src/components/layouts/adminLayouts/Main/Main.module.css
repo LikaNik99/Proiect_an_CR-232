@@ -1,0 +1,70 @@
+/* Removed hologram and data stream animations */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  position: relative;
+  
+  background: 
+    linear-gradient(135deg, rgba(92, 242, 255, 0.04), rgba(168, 85, 247, 0.03)),
+    radial-gradient(circle at center, rgba(92, 242, 255, 0.06), transparent 70%);
+  
+  border-radius: 15px;
+  border: 1px solid rgba(92, 242, 255, 0.18);
+  padding: 20px;
+  
+  box-shadow: 
+    0 0 22px rgba(92, 242, 255, 0.12),
+    0 0 34px rgba(168, 85, 247, 0.08),
+    inset 0 0 20px rgba(92, 242, 255, 0.035);
+  
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+}
+
+.main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(92, 242, 255, 0.55), transparent);
+  /* Removed animation */
+  z-index: 1;
+}
+
+.main::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.45), transparent);
+  /* Removed animation */
+  z-index: 1;
+}
+
+.main > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .main {
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 2;
+    grid-row-end: 3;
+    margin: 0 auto;
+    padding-right: 20px;
+    padding-bottom: 40px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1280px;
+    display: grid;
+    grid-template-rows: 100px 1fr;
+  }
+}

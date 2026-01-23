@@ -1,0 +1,90 @@
+.info-block {
+  display: none;
+  gap: 20px;
+  width: 100%;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #0f1b2b, #152d45);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 150, 255, 0.2), inset 0 0 8px rgba(0, 200, 255, 0.05);
+  border: 1px solid rgba(0, 200, 255, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-block::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at center, rgba(0, 255, 255, 0.1), transparent 70%);
+  animation: glowPulse 6s infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes glowPulse {
+  0% { transform: scale(0.9); opacity: 0.3; }
+  100% { transform: scale(1.1); opacity: 0.5; }
+}
+
+.info-block:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 200, 255, 0.35), inset 0 0 15px rgba(0, 255, 255, 0.1);
+  background: linear-gradient(135deg, #152d45, #0f1b2b);
+}
+
+.info-block-item {
+  display: flex;
+  flex-direction: column;
+  color: #e0f7ff;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 1;
+  text-shadow: 0 0 3px rgba(0, 255, 255, 0.3);
+}
+
+.info-block-item span {
+  font-size: 11px;
+  color: rgba(224, 247, 255, 0.7);
+  text-shadow: 0 0 2px rgba(0, 255, 255, 0.2);
+}
+
+@media screen and (min-width: 1024px) {
+  .info-block {
+    display: flex;
+    margin-top: auto;
+  }
+}
+/* Если иконки — <svg> внутри .info-block-item */
+.info-block-item svg {
+  fill: #ffffff; /* белый цвет */
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover эффект для иконок */
+.info-block-item:hover svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 6px #00ffff) drop-shadow(0 0 10px #00bfff);
+}
+
+/* Если иконки — через <img> */
+.info-block-item img {
+  filter: brightness(1) invert(1); /* сделаем изображение белым */
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.info-block-item:hover img {
+  transform: scale(1.2);
+  filter: brightness(1.2) drop-shadow(0 0 6px #00ffff) drop-shadow(0 0 10px #00bfff);
+}
+
